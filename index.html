@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Italian Immersion Programs in Rome · Nel Mezzo</title>
 <!-- seo -->
-<meta name="description" content="Nel Mezzo runs small educational Italian immersion programs in Rome for dedicated students of Italian, with classes, literary site visits, and teacher PD.">
+<meta name="description" content="Nel Mezzo runs intimate educational Italian immersion programs in Rome for dedicated students of Italian, with classes, literary site visits, and teacher PD.">
 <link rel="canonical" href="https://nelmezzoitalia.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nel Mezzo">
 <meta property="og:title" content="Italian Immersion Programs in Rome · Nel Mezzo">
-<meta property="og:description" content="Nel Mezzo runs small educational Italian immersion programs in Rome for dedicated students of Italian, with classes, literary site visits, and teacher PD.">
+<meta property="og:description" content="Nel Mezzo runs intimate educational Italian immersion programs in Rome for dedicated students of Italian, with classes, literary site visits, and teacher PD.">
 <meta property="og:url" content="https://nelmezzoitalia.com/">
 <meta property="og:image" content="https://nelmezzoitalia.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -119,6 +119,13 @@ section { padding-top: var(--section-gap); scroll-margin-top: 140px; }
 .wordmark .w3 { font-weight: 400; font-size: .72rem; letter-spacing: .42em; margin-right: -.42em; margin-top: 6px; }
 .wordmark { cursor: default; user-select: none; }
 .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(18px, 4vw, 44px); list-style: none; margin: 0; padding: 0; }
+/* Programs sits at the exact center: equal side columns (Nico 12-05) */
+.nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; }
+.nav > li:first-child { justify-self: end; }
+.nav > li:last-child { justify-self: start; }
+/* caret hangs outside the button so the word Programs is centered and Home/Contact Us sit at equal distance from it (Nico 12-05) */
+.nav .nav-btn { position: relative; }
+.nav .nav-btn .caret { position: absolute; left: 100%; top: 50%; translate: 0 -50%; margin-left: 4px; }
 .nav a { font: 600 1.08rem/1 var(--label); text-transform: uppercase; letter-spacing: .08em; padding-block: 6px; border-bottom: 1px solid transparent; }
 .nav a:hover { color: var(--ink-muted); }
 .nav a[aria-current="true"] { border-color: currentColor; }
@@ -198,6 +205,21 @@ section { padding-top: var(--section-gap); scroll-margin-top: 140px; }
 .about-lede { font: 400 clamp(1.4rem, 1.1rem + 1vw, 2rem)/1.3 var(--display); max-width: 40ch; text-wrap: balance; }
 .about-body { display: grid; gap: 14px 48px; max-width: 62rem; }
 .about-body p { max-width: 62ch; }
+/* About: text left, video placeholder right (Nico 12-05; real video to come) */
+.about-split { display: grid; gap: 32px 56px; align-items: center; }
+@media (min-width: 900px) { .about-split { grid-template-columns: 1fr 1fr; } }
+.about-split > * { min-width: 0; }
+.about-video { position: relative; aspect-ratio: 16 / 9; background: rgb(12, 36, 58); display: grid; place-items: center; align-content: center; gap: 14px; color: #fff; overflow: hidden; text-decoration: none; }
+.about-video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+a.about-video::after { content: ""; position: absolute; inset: 0; background: rgba(12, 36, 58, .25); transition: background .2s; }
+a.about-video:hover::after { background: rgba(12, 36, 58, .05); }
+a.about-video .play { position: relative; z-index: 1; background: rgba(12, 36, 58, .55); transition: transform .2s; }
+a.about-video:hover .play { transform: scale(1.06); }
+a.about-video:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.about-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.about-video .play { width: 76px; height: 76px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .85); display: grid; place-items: center; }
+.about-video .play::before { content: ""; margin-left: 6px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff; }
+.about-video .vlabel { font: 600 .95rem/1 var(--label); text-transform: uppercase; letter-spacing: .08em; color: rgba(255, 255, 255, .85); }
 /* 5 · programs: two-column feature */
 .feature { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 768px) { .feature { grid-template-columns: 1fr 1fr; gap: 56px; } }
@@ -206,6 +228,21 @@ section { padding-top: var(--section-gap); scroll-margin-top: 140px; }
 .feature-art p b { font-weight: 800; }
 /* small picture credits */
 .credit { margin: 8px 0 0; font: 500 .82rem/1.35 var(--label); letter-spacing: .04em; color: var(--ink-muted); }
+/* home banner: Via Margutta photo (Nico 12-05) */
+.home-banner { margin-top: 28px; position: relative; display: grid; overflow: hidden; }
+.home-banner > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+/* About lede over the photo's right 35%, same panel as the program page hero (Nico 12-05) */
+.home-banner .hero-panel { position: relative; justify-self: end; width: 35%; min-height: min(70vh, 680px); display: grid; align-content: center;
+  padding: clamp(20px, 3vw, 52px); background: rgba(12, 36, 58, .5); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  animation: panel-in 2.4s ease .3s both; }
+.home-banner .hero-panel .lede { margin: 0; font: 500 clamp(1.6rem, 1rem + 1.6vw, 2.6rem)/1.25 var(--display); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .35); text-wrap: balance; }
+@keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .home-banner .hero-panel { animation: none; } }
+@media (max-width: 959px) {
+  .home-banner > img { position: static; height: auto; }
+  .home-banner .hero-panel { min-height: 0; width: auto; justify-self: stretch; background: rgb(12, 36, 58); padding: 28px max(16px, env(safe-area-inset-left, 0px)); }
+}
+.home-banner + .credit { padding-inline: 18px; }
 .credit i { font-family: var(--serif); font-size: 1.05em; letter-spacing: 0; }
 figure.feature-fig { margin: 0; min-width: 0; }
 /* collage runs the full width above the program text, uncropped */
@@ -803,7 +840,6 @@ body { background: var(--paper); }
       <ul class="nav">
         <li><a href="#home" data-sec="home">Home</a></li>
         <li class="has-drop"><button class="nav-btn" id="prog-btn" type="button" aria-expanded="false" aria-controls="prog-menu">Programs<span class="caret" aria-hidden="true">▾</span></button><ul class="drop" id="prog-menu" hidden><li><a href="program.html">Summer Immersion 2027</a></li></ul></li>
-        <li><a href="#tours" data-sec="tours">Tours</a></li>
         <li><a href="#contact" data-sec="contact">Contact Us</a></li>
       </ul>
     </nav>
@@ -811,19 +847,30 @@ body { background: var(--paper); }
 </header>
 
 <main>
+  <div class="home-banner"><img src="via-margutta.webp" alt="A rain-wet cobbled street in Rome lined with ochre buildings, potted plants and a stone fountain with a carved mask" width="1360" height="907">
+    <div class="hero-panel">
+      <p class="lede"><i>Nel Mezzo</i> runs intimate educational immersion programs in Italy for dedicated students of Italian.</p>
+    </div>
+  </div>
+  <p class="credit">Via Margutta, Rome</p>
   <div id="home">
     <h1 class="vh"><i>Nel Mezzo</i> · Summer Immersion 2027, Rome, August 1–12</h1>
   </div>
 
   <!-- about -->
   <section id="about" aria-labelledby="about-h">
-    <div class="wrap about">
+    <div class="wrap about-split">
+    <div class="about">
       <h2 class="section-label" id="about-h">About</h2>
-      <p class="about-lede"><i>Nel Mezzo</i> runs small educational immersion programs in Italy for dedicated students of Italian.</p>
       <div class="about-body">
         <p>The mission of <i>Nel Mezzo</i> is to create environments that fully immerse the participants in the Italian language. Our goal is to achieve this through programs that are playful, creative, and unique, as well as culturally and literarily rich.</p>
-        <p>We are just getting started, but have big plans. Check out our <a href="program.html" style="text-decoration:underline">Summer Immersion program</a> to see what we are all about!</p>
       </div>
+    </div>
+    <!-- About video (Nico 12-12): YouTube thumbnail; click plays it in place on the live site, opens YouTube elsewhere -->
+    <a class="about-video" id="about-video" href="https://www.youtube.com/watch?v=GKMlo4fMIq4" target="_blank" rel="noopener" data-yt="GKMlo4fMIq4" aria-label="Play the Nel Mezzo video">
+      <img src="https://i.ytimg.com/vi/GKMlo4fMIq4/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <span class="play" aria-hidden="true"></span>
+    </a>
     </div>
   </section>
 
@@ -841,7 +888,7 @@ body { background: var(--paper); }
             <dt>Dates</dt><dd>Arrive Sunday, August 1. Depart Thursday, August 12, 2027.</dd>
             <dt>Teaching</dt><dd>60+ contact hours: classes, site visits, and day trips.</dd>
             <dt>Group</dt><dd>8 to 15 participants.</dd>
-            <dt>Price</dt><dd>$3,500 to $3,950 per person, depending on group size.</dd>
+            <dt>Price</dt><dd>$3,950 per person.</dd>
           </dl>
           <div class="feature-actions">
             <a class="more-btn" href="program.html">Learn more</a>
@@ -849,14 +896,6 @@ body { background: var(--paper); }
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 6 · tours -->
-  <section id="tours" aria-labelledby="tours-h">
-    <div class="wrap">
-      <h2 class="section-label" id="tours-h">Tours</h2>
-      <p class="soon">Coming Soon</p>
     </div>
   </section>
 
@@ -1353,7 +1392,7 @@ body { background: var(--paper); }
           <div>
             <div class="caps">Email</div>
             <div class="email-row">
-              <span class="email" id="email">nuram5852@gmail.com</span>
+              <span class="email" id="email">info@nelmezzoitalia.com</span>
               <button class="copy" id="copy-email" type="button">Copy</button>
             </div>
           </div>
@@ -1380,7 +1419,7 @@ body { background: var(--paper); }
 
   // active nav link
   var links = document.querySelectorAll('.nav a');
-  var secs = ['home', 'programs', 'tours', 'contact'].map(function (id) { return document.getElementById(id); });
+  var secs = ['home', 'programs', 'contact'].map(function (id) { return document.getElementById(id); });
   function markActive() {
     var cur = 'home', mid = window.innerHeight * 0.35;
     secs.forEach(function (s) { if (s.getBoundingClientRect().top < mid) cur = s.id; });
@@ -1475,7 +1514,24 @@ body { background: var(--paper); }
   });
 })();
 </script>
-
-
+<script>
+(function () {
+  // play the About video in place on the real site; inside previews the link just opens YouTube in a new tab
+  var v = document.getElementById('about-video');
+  if (!v || !/^https?:$/.test(location.protocol) || !/(nelmezzoitalia\.com|netlify\.app|localhost)$/.test(location.hostname)) return;
+  v.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = 'Nel Mezzo video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    var box = document.createElement('div');
+    box.className = 'about-video';
+    box.appendChild(f);
+    v.replaceWith(box);
+  });
+})();
+</script>
 
 </html>
