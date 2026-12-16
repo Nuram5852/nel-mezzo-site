@@ -244,7 +244,7 @@ section { padding-top: var(--section-gap); scroll-margin-top: 140px; }
 .people { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
 .person { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .portrait { aspect-ratio: 3 / 4; background: var(--placeholder); overflow: hidden; max-width: 100%; display: flex; align-items: center; justify-content: center; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 .portrait .none { font: 600 .95rem/1 var(--label); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
 .person .name { font: 600 1.15rem/1.1 var(--label); text-transform: uppercase; letter-spacing: .05em; }
 .person .role { color: var(--ink-muted); font-size: 1.05rem; line-height: 1.25; }
@@ -983,7 +983,7 @@ figure.feature-fig { margin: 0; min-width: 0; }
           <li><span class="sd-time">6–7:30</span><div class="sd-what"><h4>Italian wine tasting and education at VinoRoma</h4></div></li>
           <li><span class="sd-time">7:30–9</span><div class="sd-what"><h4>Dinner in the city<sup>*</sup></h4></div></li>
           <li><span class="sd-time">9</span><div class="sd-what"><h4>Optional evening activity at <a href="https://villalanterome.org/" target="_blank" rel="noopener" style="text-decoration:underline">Villa Lante</a></h4>
-            <p class="sd-more">Movie screening of <i>Perfetti sconosciuti</i></p></div></li>
+            <p class="sd-more">Movie screening of <i>Habemus Papam</i> by Nanni Moretti</p></div></li>
         </ol>
         </article>
         <article class="sd-box" id="sd-fp">
@@ -1066,19 +1066,19 @@ figure.feature-fig { margin: 0; min-width: 0; }
       <h2 class="section-label" id="instr-h">Instructors</h2>
       <div class="people">
         <div class="person">
-          <button type="button" class="portrait bio-open" aria-haspopup="dialog" aria-label="Read the bio"><img src="nick-uram.jpg" alt="" loading="lazy"></button>
+          <button type="button" class="portrait bio-open" aria-haspopup="dialog" aria-label="Read the bio"><img src="nick-uram.jpg" alt="Nick Uram" loading="lazy"></button>
           <span class="name">Nick Uram</span>
           <span class="role">Director</span>
           <template class="bio-tpl"><p>Bio to come</p></template>
         </div>
         <div class="person">
-          <button type="button" class="portrait bio-open" aria-haspopup="dialog" aria-label="Read the bio"><span class="none">Photo to come</span></button>
+          <button type="button" class="portrait bio-open" aria-haspopup="dialog" aria-label="Read the bio"><img src="valeria-cupelli.jpg" alt="Valeria Cupelli" loading="lazy"></button>
           <span class="name">Valeria Cupelli</span>
           <span class="role">Instructor</span>
           <template class="bio-tpl"><p>Bio to come</p></template>
         </div>
         <div class="person">
-          <button type="button" class="portrait bio-open" aria-haspopup="dialog" aria-label="Read the bio"><span class="none">Photo to come</span></button>
+          <button type="button" class="portrait bio-open" aria-haspopup="dialog" aria-label="Read the bio"><img src="manuela-cappellari.jpg" alt="Manuela Cappellari" loading="lazy"></button>
           <span class="name">Manuela Cappellari</span>
           <span class="role">Instructor</span>
           <template class="bio-tpl"><p>Bio to come</p></template>
