@@ -285,8 +285,8 @@ body { background: var(--paper); }
 .foot-cols a:hover { color: var(--ink); }
 .legal { margin-top: 40px; font: 500 .95rem/1.4 var(--label); color: var(--ink-muted); letter-spacing: .02em; }
 
-/* gentle reveal for content below the fold; content is visible without JS */
-.rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0s); }
+/* scroll reveal turned off (Nico 12-31) */
+.rv { opacity: 1; transform: none; transition: none; }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
 
